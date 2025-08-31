@@ -1,0 +1,12 @@
+<h2>Admin Panel</h2>
+<a href="/admin/add">Add Product</a>
+<ul>
+    <% products.forEach(product => { %>
+        <li>
+            <%= product.name %> - $<%= product.price %>
+            <form action="/admin/delete/<%= product.id %>" method="POST" style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
+        </li>
+    <% }) %>
+</ul>

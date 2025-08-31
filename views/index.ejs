@@ -1,0 +1,24 @@
+<div class="hero-section">
+    <h2>🌟 Discover Exotic Flavors from Around the World</h2>
+    <p>Fresh, rare, and delicious fruits delivered to your door</p>
+</div>
+
+<div class="product-list">
+    <% products.forEach(product => { %>
+        <div class="product-card">
+            <img src="/images/<%= product.image %>" alt="<%= product.name %>" class="product-image">
+            <div class="product-info">
+                <h3><%= product.name %></h3>
+                <p class="product-price">$<%= product.price %></p>
+                <p class="product-description"><%= product.details.substring(0, 100) %>...</p>
+                
+                <div class="product-actions">
+                    <a href="/product/<%= product.id %>" class="btn btn-secondary">View Details</a>
+                    <button class="btn btn-primary add-to-cart-btn" data-product-id="<%= product.id %>">
+                        Add to Cart
+                    </button>
+                </div>
+            </div>
+        </div>
+    <% }); %>
+</div>
